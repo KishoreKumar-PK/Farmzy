@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Profile</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-black font-poppins">
+    <div
+      class="h-screen bg-[url('https://ik.imagekit.io/kk26/farmzy_images/welcome_bg.jpeg?updatedAt=1758029482447')] bg-cover bg-center overflow-y-auto"
+    >
+      <div
+        class="min-h-screen w-full bg-black/50 flex flex-col items-center justify-start px-6 py-10"
+      >
+        <!-- Back Button -->
+        <button
+          id="backBtn"
+          class="absolute top-2 left-2 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-2 rounded-xl text-white font-semibold shadow-md hover:bg-white/20 transition"
+        >
+          ← Back
+        </button>
+
+        <!-- Title -->
+        <h1 id="title" class="text-white font-bold text-3xl mb-6">Farmer Profile</h1>
+
+        <!-- Profile Card -->
+        <div
+          class="bg-white/10 backdrop-blur-md border border-white/20 p-6 rounded-2xl w-full max-w-2xl flex flex-col gap-6 shadow-lg"
+        >
+          <!-- Location -->
+          <div>
+            <h2 id="locationLabel" class="text-white font-semibold mb-2">Location</h2>
+            <div class="grid grid-cols-2 gap-4">
+              <select
+                id="stateSelect"
+                class="p-2 rounded-md bg-white/20 text-white w-full"
+              >
+                <option value="" id="selectState">Select State</option>
+              </select>
+
+              <select
+                id="citySelect"
+                class="p-2 rounded-md bg-white/20 text-white w-full"
+              >
+                <option value="" id="selectCity">Select City</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Farmer Type -->
+          <div>
+            <h2 id="farmerTypeLabel" class="text-white font-semibold mb-2">Type of Farmer</h2>
+            <select id="farmerTypeSelect" class="p-2 rounded-md bg-white/20 text-white w-full">
+              <option value="" id="selectFarmerType">Select Farmer Type</option>
+            </select>
+          </div>
+
+          <!-- Land Details -->
+          <div>
+            <h2 id="landDetailsLabel" class="text-white font-semibold mb-2">Land Details</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <input
+                type="number"
+                id="totalArea"
+                placeholder="Total Land Area (acres)"
+                class="w-full p-2 rounded-md bg-white/20 text-white placeholder-gray-300"
+              />
+              <input
+                type="number"
+                id="cultivatedArea"
+                placeholder="Area under Cultivation (acres)"
+                class="w-full p-2 rounded-md bg-white/20 text-white placeholder-gray-300"
+              />
+            </div>
+            <div class="mt-3">
+              <select id="landTypeSelect" class="w-full p-2 rounded-md bg-white/20 text-white">
+                <option value="" id="selectLandType">Select Land Type</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Primary Crops -->
+          <div>
+            <h2 id="cropsLabel" class="text-white font-semibold mb-2">Primary Crops Grown</h2>
+            <div class="grid grid-cols-2 gap-2 text-white">
+              <label class="flex items-center gap-2"><input type="checkbox" class="accent-green-500" />Paddy</label>
+              <label class="flex items-center gap-2"><input type="checkbox" class="accent-green-500" />Wheat</label>
+              <label class="flex items-center gap-2"><input type="checkbox" class="accent-green-500" />Maize</label>
+              <label class="flex items-center gap-2"><input type="checkbox" class="accent-green-500" />Sugarcane</label>
+              <label class="flex items-center gap-2"><input type="checkbox" class="accent-green-500" />Cotton</label>
+              <label class="flex items-center gap-2"><input type="checkbox" class="accent-green-500" />Groundnut</label>
+              <label class="flex items-center gap-2"><input type="checkbox" class="accent-green-500" />Millets</label>
+              <label class="flex items-center gap-2"><input type="checkbox" class="accent-green-500" />Soybean</label>
+            </div>
+          </div>
+
+          <!-- Farming Season -->
+          <div>
+            <h2 id="seasonLabel" class="text-white font-semibold mb-2">Farming Season</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <select id="seasonSelect" class="p-2 rounded-md bg-white/20 text-white">
+                <option value="" id="selectSeason">Select Season</option>
+              </select>
+              <input type="date" id="seasonDate" class="p-2 rounded-md bg-white/20 text-white" />
+            </div>
+          </div>
+
+          <!-- Save Button -->
+          <button id="saveBtn" class="px-6 py-3 rounded-xl bg-green-500/30 backdrop-blur-md border border-green-300/30 text-white font-semibold shadow-lg hover:bg-green-500/40 transition cursor-pointer">
+            Save Profile
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const stateSelect = document.getElementById("stateSelect");
+      const citySelect = document.getElementById("citySelect");
+
+      const cities = {
+        "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai", "Trichy", "Salem"],
+        Karnataka: ["Bengaluru", "Mysuru", "Hubli", "Mangalore"],
+        Kerala: ["Kochi", "Thiruvananthapuram", "Kozhikode", "Thrissur"],
+        "Andhra Pradesh": ["Vijayawada", "Visakhapatnam", "Tirupati", "Guntur"],
+        Telangana: ["Hyderabad", "Warangal", "Nizamabad", "Karimnagar"],
+        Maharashtra: ["Mumbai", "Pune", "Nagpur", "Nashik"],
+        "Uttar Pradesh": ["Lucknow", "Kanpur", "Varanasi", "Agra"],
+        Bihar: ["Patna", "Gaya", "Bhagalpur", "Muzaffarpur"],
+        Punjab: ["Amritsar", "Ludhiana", "Patiala", "Jalandhar"],
+        Haryana: ["Chandigarh", "Gurugram", "Faridabad", "Panipat"],
+        "West Bengal": ["Kolkata", "Siliguri", "Durgapur", "Asansol"],
+        "Madhya Pradesh": ["Bhopal", "Indore", "Gwalior", "Jabalpur"],
+        Rajasthan: ["Jaipur", "Jodhpur", "Udaipur", "Kota"],
+        Odisha: ["Bhubaneswar", "Cuttack", "Rourkela", "Puri"],
+        Assam: ["Guwahati", "Silchar", "Dibrugarh", "Tezpur"],
+        Gujarat: ["Ahmedabad", "Surat", "Rajkot", "Vadodara"],
+        Jharkhand: ["Ranchi", "Jamshedpur", "Dhanbad", "Bokaro"],
+        Chhattisgarh: ["Raipur", "Bhilai", "Bilaspur", "Korba"],
+        Other: ["Other City"],
+      };
+
+      stateSelect.addEventListener("change", () => {
+        const selectedState = stateSelect.value;
+        citySelect.innerHTML = "<option value=''>Select City</option>";
+        if (cities[selectedState]) {
+          cities[selectedState].forEach(city => {
+            const option = document.createElement("option");
+            option.value = city;
+            option.textContent = city;
+            citySelect.appendChild(option);
+          });
+        }
+      });
+
+      // Translation logic
+      function applyLanguage(page) {
+        const lang = localStorage.getItem("language") || "hi"; // default to Hindi
+        const t = translations[lang][page];
+
+        // Set all translated texts
+        document.getElementById("title").textContent = t.title;
+        document.getElementById("locationLabel").textContent = t.location;
+        document.getElementById("selectState").textContent = t.selectState;
+        document.getElementById("selectCity").textContent = t.selectCity;
+        document.getElementById("farmerTypeLabel").textContent = t.farmerType;
+        document.getElementById("selectFarmerType").textContent = t.selectFarmerType;
+        document.getElementById("landDetailsLabel").textContent = t.landDetails;
+        document.getElementById("totalArea").placeholder = t.totalArea;
+        document.getElementById("cultivatedArea").placeholder = t.cultivatedArea;
+        document.getElementById("selectLandType").textContent = t.selectLandType;
+        document.getElementById("cropsLabel").textContent = t.crops;
+        document.getElementById("seasonLabel").textContent = t.season;
+        document.getElementById("selectSeason").textContent = t.selectSeason;
+        document.getElementById("saveBtn").textContent = t.save;
+
+        // Populate farmer type dropdown
+        const farmerTypeSelect = document.getElementById("farmerTypeSelect");
+        farmerTypeSelect.innerHTML = `
+          <option value="">${t.selectFarmerType}</option>
+          <option value="smallholder">${t.smallholder}</option>
+          <option value="medium">${t.medium}</option>
+          <option value="large">${t.large}</option>
+        `;
+
+        // Populate land type dropdown
+        const landTypeSelect = document.getElementById("landTypeSelect");
+        landTypeSelect.innerHTML = `
+          <option value="">${t.selectLandType}</option>
+          <option value="irrigated">${t.irrigated}</option>
+          <option value="rainfed">${t.rainfed}</option>
+          <option value="dryland">${t.dryland}</option>
+        `;
+
+        // Populate season dropdown
+        const seasonSelect = document.getElementById("seasonSelect");
+        seasonSelect.innerHTML = `
+          <option value="">${t.selectSeason}</option>
+          <option value="kharif">${t.kharif}</option>
+          <option value="rabi">${t.rabi}</option>
+          <option value="summer">${t.summer}</option>
+        `;
+      }
+
+      window.onload = () => {
+        applyLanguage("profile");
+      };
+
+      // Back button action
+      document.getElementById("backBtn").addEventListener("click", () => {
+        window.location.href = "login.html";
+      });
+
+      const saveBtn = document.getElementById('saveBtn');
+      saveBtn.addEventListener("click", ()=>{
+        window.location.href = 'test_dashboard.html'
+      })
+    </script>
+
+    <script src="translations.js"></script>
+  </body>
+</html>

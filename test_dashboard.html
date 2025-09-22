@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #f5f7fa, #e0e7f0);
+        overflow-x: hidden;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(209, 213, 219, 0.5);
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      }
+      .rainy {
+        background: rgba(59, 130, 246, 0.1);
+      }
+      .sunny {
+        background: rgba(234, 179, 8, 0.1);
+      }
+      .cloudy {
+        background: rgba(107, 114, 128, 0.1);
+      }
+      .showers {
+        background: rgba(59, 130, 246, 0.1);
+      }
+      .navbar,
+      .footer {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(5px);
+        border-bottom: 1px solid rgba(209, 213, 219, 0.3);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+      .text-primary {
+        color: #2e7d32;
+      } /* Green primary color */
+      .bg-primary {
+        background-color: #2e7d32;
+      }
+      .hover-bg-primary {
+        background-color: #1b5e20;
+      }
+      .icon {
+        width: 20px;
+        height: 20px;
+        fill: #2e7d32; /* Green for icons */
+      }
+
+    /* Bottom Bar */
+    .bottom-bar {
+      background: #fff;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+      border-radius: 20px 20px 0 0;
+      padding: 6px 0 4px;
+    }
+
+    .nav-item {
+      flex: 1;
+      text-align: center;
+      font-size: 12px;
+      color: #6b7280; /* gray */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.3s ease;
+      text-decoration: none;
+    }
+
+    .icon {
+      font-size: 22px;
+      padding: 8px;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+      color: #6b7280;
+    }
+
+    /* Active state */
+    .nav-item.active span {
+      color: #16a34a; /* green */
+      font-weight: 600;
+    }
+
+    .nav-item.active .icon {
+      background: #16a34a; /* green circle */
+      color: #fff;        /* white icon */
+      transform: scale(1.1) translateY(-2px);
+    }
+
+
+    </style>
+  </head>
+  <body class="text-gray-800 relative min-h-screen">
+    <!-- Background Overlay -->
+
+    <!-- Overlay -->
+<div id="overlay" class="fixed inset-0 bg-black bg-opacity-30 hidden z-40"></div>
+
+<!-- Top Navbar (Fixed) -->
+<nav class="navbar fixed top-0 left-0 right-0 z-50 flex justify-between items-center p-3 bg-white shadow">
+  <!-- Menu button -->
+  <button id="menuBtn" class="text-2xl mt-2 text-green-600">
+    <ion-icon name="menu-outline"></ion-icon>
+  </button>
+
+<!-- Search Input -->
+<div class="relative w-full max-w-lg mx-auto mt-4 flex">
+    <input
+    id="searchInput"
+    type="text"
+    placeholder="Search city..."
+    class="flex-grow w-full p-2 mb-3 border border-gray-300 rounded-full bg-white focus:outline-none focus:ring-2 focus:ring-green-600"
+  />
+  <button id="searchBtn" class="bg-green-600 mb-3 text-white px-4 rounded-full hover:bg-green-700">
+    Search
+  </button>
+  
+</div>
+
+<!-- Fullscreen Results Section -->
+<div id="cityInfo" class="hidden fixed inset-0 z-50 bg-black bg-opacity-50">
+  <div class="flex items-center justify-center min-h-screen p-4">
+    <div id="modalContent" 
+         class="bg-white shadow-lg rounded-xl p-6 w-full max-w-3xl max-h-[90vh] overflow-y-auto space-y-4 relative transform transition-all duration-300 scale-95 opacity-0">
+      
+      <!-- Close Button -->
+      <button id="closeBtn" class="absolute top-2 right-2 text-gray-500 hover:text-red-500 text-2xl">&times;</button>
+
+      <!-- City Header -->
+      <h2 class="text-2xl font-bold text-green-700 text-center" id="cityName"></h2>
+      <p id="cityDescription" class="text-gray-600 text-center"></p>
+
+      <!-- Weather -->
+      <div class="flex items-center gap-3 p-3 border rounded-lg bg-green-50">
+        <ion-icon name="cloudy-outline" class="text-2xl text-blue-500"></ion-icon>
+        <p id="cityWeather" class="font-medium"></p>
+      </div>
+
+      <!-- Crops -->
+      <div class="p-3 border rounded-lg bg-yellow-50">
+        <h3 class="font-semibold mb-2">🌾 Major Crops & Prices</h3>
+        <ul id="cityCrops" class="list-disc list-inside text-gray-700"></ul>
+      </div>
+
+      <!-- Markets -->
+      <div class="p-3 border rounded-lg bg-red-50">
+        <h3 class="font-semibold mb-2">🏬 Major Markets</h3>
+        <ul id="cityMarkets" class="list-disc list-inside text-gray-700"></ul>
+      </div>
+
+      <!-- Map -->
+      <div>
+        <h3 class="font-semibold mb-2">🗺️ City Map</h3>
+        <div id="cityMap" class="h-64 w-full rounded-lg"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Leaflet CSS & JS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+<script>
+const searchBtn = document.getElementById("searchBtn");
+const searchInput = document.getElementById("searchInput");
+const cityInfo = document.getElementById("cityInfo");
+const modalContent = document.getElementById("modalContent");
+const closeBtn = document.getElementById("closeBtn");
+
+const cityData = {
+  Palakkad: {
+    name: "Palakkad, Kerala",
+    description: "Palakkad, known as the 'Granary of Kerala', is famous for its vast paddy fields, fertile soil, and agriculture-based economy.",
+    weather: "🌤️ 32°C, Partly Cloudy",
+    crops: [
+      "Paddy - ₹22/kg",
+      "Coconut - ₹35/nut",
+      "Banana - ₹55/kg",
+      "Vegetables (mixed) - ₹40/kg"
+    ],
+    markets: [
+      "Palakkad Town Market",
+      "Chandranagar Market",
+      "Ottapalam Market",
+      "Shornur Market"
+    ],
+    coords: [10.7867, 76.6548]
+  }
+};
+
+let map; 
+
+// Open modal
+searchBtn.addEventListener("click", () => {
+  const city = searchInput.value.trim();
+  if (cityData[city]) {
+    const data = cityData[city];
+
+    document.getElementById("cityName").textContent = data.name;
+    document.getElementById("cityDescription").textContent = data.description;
+    document.getElementById("cityWeather").textContent = data.weather;
+
+    // Fill crops
+    const cropsList = document.getElementById("cityCrops");
+    cropsList.innerHTML = "";
+    data.crops.forEach(crop => {
+      const li = document.createElement("li");
+      li.textContent = crop;
+      cropsList.appendChild(li);
+    });
+
+    // Fill markets
+    const marketList = document.getElementById("cityMarkets");
+    marketList.innerHTML = "";
+    data.markets.forEach(market => {
+      const li = document.createElement("li");
+      li.textContent = market;
+      marketList.appendChild(li);
+    });
+
+    // Show modal
+    cityInfo.classList.remove("hidden");
+    setTimeout(() => {
+      modalContent.classList.remove("scale-95", "opacity-0");
+      modalContent.classList.add("scale-100", "opacity-100");
+    }, 20);
+
+    // Initialize map
+    if (map) map.remove();
+    map = L.map("cityMap").setView(data.coords, 12);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap contributors"
+    }).addTo(map);
+    L.marker(data.coords).addTo(map).bindPopup(data.name).openPopup();
+
+  } else {
+    alert("City data not available.");
+  }
+});
+
+// Close modal function
+function closeModal() {
+  modalContent.classList.add("scale-95", "opacity-0");
+  setTimeout(() => {
+    cityInfo.classList.add("hidden");
+  }, 300);
+}
+
+// Close events
+closeBtn.addEventListener("click", closeModal);
+cityInfo.addEventListener("click", e => {
+  if (e.target === cityInfo) closeModal();
+});
+</script>
+
+</nav>
+
+<!-- Side Menu -->
+<aside id="sideMenu" class="fixed top-0 left-0 h-full w-64 bg-white shadow-lg transform -translate-x-full transition-transform duration-300 z-50">
+  <!-- Profile -->
+  <div class="flex flex-col items-center mt-6 mb-4">
+    <img src="./images/logo.jpeg" alt="User" class="w-20 h-20 rounded-full border-2 border-green-500">
+    <h2 class="mt-2 font-semibold text-gray-800">Farmer</h2>
+  </div>
+
+  <nav class="flex flex-col space-y-2 px-4">
+    <a href="#" class="flex items-center gap-3 p-2 rounded hover:bg-green-100 transition">
+      <ion-icon name="location-outline" class="text-green-500 text-xl"></ion-icon>
+      <span>Region</span>
+    </a>
+    <a href="govtschemes.html" class="flex items-center gap-3 p-2 rounded hover:bg-green-100 transition">
+      <ion-icon name="document-text-outline" class="text-green-500 text-xl"></ion-icon>
+      <span>Government Policy</span>
+    </a>
+    <a href="#" class="flex items-center gap-3 p-2 rounded hover:bg-green-100 transition">
+      <ion-icon name="help-circle-outline" class="text-green-500 text-xl"></ion-icon>
+      <span>Help Center</span>
+    </a>
+    <a href="./login.html" class="flex items-center gap-3 p-2 rounded hover:bg-red-100 transition">
+      <ion-icon name="log-out-outline" class="text-red-500 text-xl"></ion-icon>
+      <span>Logout</span>
+    </a>
+  </nav>
+</aside>
+
+
+    <!-- Main Content (Scrollable) -->
+    <main class="pt-16 pb-16 px-4 space-y-6 mt-14 mb-10 relative z-10">
+      <!-- Today's Weather -->
+      <section class="glass-card p-4">
+        <h2 class="text-base font-semibold text-primary">Today's Weather</h2>
+        <p class="text-xs mt-1 flex items-center">
+          <span class="mr-1 text-gray-600">📍</span> Thiruvananthapuram, Kerala
+        </p>
+        <div class="flex items-center justify-between mt-2">
+          <div>
+            <p class="text-4xl font-bold text-green-700">28°</p>
+            <p class="text-sm text-gray-700">Partly Cloudy</p>
+            <p class="text-sm opacity-80 text-gray-600">Feels like 32°</p>
+          </div>
+          <div class="text-5xl text-gray-700">⛅</div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 mt-4 text-xs">
+          <div>
+            <p class="opacity-80 text-gray-600">Humidity</p>
+            <p class="font-medium text-gray-800">65%</p>
+          </div>
+          <div>
+            <p class="opacity-80 text-gray-600">Wind</p>
+            <p class="font-medium text-gray-800">12 km/h</p>
+          </div>
+          <div>
+            <p class="opacity-80 text-gray-600">UV Index</p>
+            <p class="font-medium text-gray-800">6</p>
+          </div>
+        </div>
+        <div
+          class="mt-4 text-xs border-t border-gray-200/50 pt-2 text-gray-600"
+        >
+          <div class="flex justify-between">
+            <div>🌅 Sunrise: 6:15 AM</div>
+            <div>🌇 Sunset: 6:30 PM</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5-Day Forecast -->
+      <section>
+        <h3 class="text-base font-semibold mb-2 text-primary">
+          5-Day Forecast
+        </h3>
+        <div class="flex overflow-x-auto space-x-3 pb-2">
+          <div class="glass-card rainy flex-shrink-0 w-24 p-2 text-center">
+            <p class="text-xs font-medium text-gray-800">Today</p>
+            <div class="text-2xl my-1 text-green-700">🌧️</div>
+            <p class="text-xs text-gray-800">32°/24°</p>
+            <p class="text-[10px] opacity-80 mt-1 text-gray-600">Rainy</p>
+          </div>
+          <div class="glass-card sunny flex-shrink-0 w-24 p-2 text-center">
+            <p class="text-xs font-medium text-gray-800">Thu</p>
+            <div class="text-2xl my-1 text-yellow-700">☀️</div>
+            <p class="text-xs text-gray-800">29°/22°</p>
+            <p class="text-[10px] opacity-80 mt-1 text-gray-600">Sunny</p>
+          </div>
+          <div class="glass-card cloudy flex-shrink-0 w-24 p-2 text-center">
+            <p class="text-xs font-medium text-gray-800">Fri</p>
+            <div class="text-2xl my-1 text-gray-700">☁️</div>
+            <p class="text-xs text-gray-800">31°/23°</p>
+            <p class="text-[10px] opacity-80 mt-1 text-gray-600">Cloudy</p>
+          </div>
+          <div class="glass-card sunny flex-shrink-0 w-24 p-2 text-center">
+            <p class="text-xs font-medium text-gray-800">Sat</p>
+            <div class="text-2xl my-1 text-yellow-700">☀️</div>
+            <p class="text-xs text-gray-800">33°/25°</p>
+            <p class="text-[10px] opacity-80 mt-1 text-gray-600">Clear</p>
+          </div>
+          <div class="glass-card showers flex-shrink-0 w-24 p-2 text-center">
+            <p class="text-xs font-medium text-gray-800">Sun</p>
+            <div class="text-2xl my-1 text-green-700">🌦️</div>
+            <p class="text-xs text-gray-800">30°/23°</p>
+            <p class="text-[10px] opacity-80 mt-1 text-gray-600">Showers</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seasonal Tips -->
+      <section class="glass-card p-4">
+        <h3 class="text-base font-semibold mb-2 text-primary">
+          Monsoon Season Tips
+        </h3>
+        <div class="flex items-start mb-3">
+          <div class="text-xl mr-2 text-green-700">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#2e7d32"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-leaf-icon lucide-leaf"
+            >
+              <path
+                d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"
+              />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </div>
+          <p class="text-sm text-gray-700">
+            Ideal for rice and vegetable farming. Ensure drainage systems are
+            robust to handle heavy rains
+          </p>
+        </div>
+        <div class="flex items-start mb-3">
+          <div class="text-xl mr-2 text-green-700">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#2e7d32"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-cloud-hail-icon lucide-cloud-hail"
+            >
+              <path
+                d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"
+              />
+              <path d="M16 14v2" />
+              <path d="M8 14v2" />
+              <path d="M16 20h.01" />
+              <path d="M8 20h.01" />
+              <path d="M12 16v2" />
+              <path d="M12 22h.01" />
+            </svg>
+          </div>
+          <p class="text-sm text-gray-700">Rainfall: 250mm this month</p>
+        </div>
+        <div class="flex items-start mb-3">
+          <div class="text-xl mr-2 text-green-700">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#2e7d32"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-thermometer-icon lucide-thermometer"
+            >
+              <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z" />
+            </svg>
+          </div>
+          <p class="text-sm text-gray-700">Temp: 26-32°C</p>
+        </div>
+        <div class="flex items-start mb-3">
+          <div class="text-xl mr-2 text-green-700">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#2e7d32"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-sprout-icon lucide-sprout"
+            >
+              <path
+                d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"
+              />
+              <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" />
+              <path d="M5 21h14" />
+            </svg>
+          </div>
+          <p class="text-sm text-gray-700">Crops: Rice, Sugarcane, Cotton</p>
+        </div>
+
+        <div class="text-sm mb-3">
+          <p class="font-medium mb-1 text-primary">Extra Tips:</p>
+          <ul class="list-disc list-inside space-y-1 text-xs text-gray-600">
+            <li>Check for pest activity like snails.</li>
+            <li>Use organic compost for soil health.</li>
+            <li>Prepare raised beds for flood risks.</li>
+          </ul>
+        </div>
+        <button
+          class="bg-primary text-white text-sm px-3 py-1 rounded-full w-full hover:bg-hover-bg-primary"
+        >
+          View Full Guide
+        </button>
+      </section>
+
+      <!-- Air Quality -->
+      <section class="glass-card p-4">
+        <h3 class="text-base font-semibold mb-2 text-primary">
+          Air Quality Index
+        </h3>
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-3xl font-bold text-green-700">75</p>
+            <p class="text-sm text-gray-700">Moderate</p>
+          </div>
+          <div
+            class="w-16 h-16 bg-green-200/30 rounded-full flex items-center justify-center text-green-700 font-bold"
+          >
+            75
+          </div>
+        </div>
+        <p class="text-xs mt-2 opacity-80 text-gray-600">
+          Acceptable air quality with moderate health concern for a few.
+        </p>
+        <div class="mt-3 text-xs text-gray-700">
+          <p>PM2.5: 45 µg/m³</p>
+          <p>PM10: 60 µg/m³</p>
+          <p>O3: 50 ppb</p>
+        </div>
+      </section>
+    </main>
+
+<!-- Bottom Navigation -->
+  <div class="bottom-bar fixed bottom-0 left-0 right-0 z-50 flex justify-evenly items-center">
+    <a href="test_dashboard.html" class="nav-item">
+      <ion-icon name="home-outline" class="icon"></ion-icon>
+      <span>Home</span>
+    </a>
+    <a href="chatbot.html" class="nav-item">
+      <ion-icon name="chatbubbles-outline" class="icon"></ion-icon>
+      <span>Chat</span>
+    </a>
+    <a href="market.html" class="nav-item">
+      <ion-icon name="stats-chart-outline" class="icon"></ion-icon>
+      <span>Market</span>
+    </a>
+    <a href="notifications.html" class="nav-item">
+      <ion-icon name="notifications-outline" class="icon"></ion-icon>
+      <span>Alerts</span>
+    </a>
+    <a href="calendar.html" class="nav-item">
+      <ion-icon name="calendar-outline" class="icon"></ion-icon>
+      <span>Calendar</span>
+    </a>
+  </div>
+
+  </body>
+</html>
+
+<script>
+  function change(item) {
+    const buttons = document.querySelectorAll("ion-icon");
+    buttons.forEach(function (obj) {
+      obj.classList.remove("active");
+    });
+    item.classList.add("active");
+  }
+  // Mark active item based on current URL
+  const links = document.querySelectorAll(".nav-item");
+    links.forEach(link => {
+      if (window.location.href.includes(link.getAttribute("href"))) {
+        link.classList.add("active");
+      }
+    });
+
+    const menuBtn = document.getElementById('menuBtn');
+const sideMenu = document.getElementById('sideMenu');
+const overlay = document.getElementById('overlay');
+
+menuBtn.addEventListener('click', () => {
+  sideMenu.classList.remove('-translate-x-full'); // Show menu
+  overlay.classList.remove('hidden');            // Show overlay
+});
+
+overlay.addEventListener('click', () => {
+  sideMenu.classList.add('-translate-x-full');   // Hide menu
+  overlay.classList.add('hidden');               // Hide overlay
+});
+
+</script>

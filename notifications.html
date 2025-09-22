@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alerts</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<style>
+  /* Bottom Bar */
+    .bottom-bar {
+      background: #fff;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+      border-radius: 20px 20px 0 0;
+      padding: 6px 0 4px;
+    }
+
+    .nav-item {
+      flex: 1;
+      text-align: center;
+      font-size: 12px;
+      color: #6b7280; /* gray */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.3s ease;
+      text-decoration: none;
+    }
+
+    .icon {
+      font-size: 22px;
+      padding: 8px;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+      color: #6b7280;
+    }
+
+    /* Active state */
+    .nav-item.active span {
+      color: #16a34a; /* green */
+      font-weight: 600;
+    }
+
+    .nav-item.active .icon {
+      background: #16a34a; /* green circle */
+      color: #fff;        /* white icon */
+      transform: scale(1.1) translateY(-2px);
+    }
+</style>
+
+<body class="bg-gray-50 flex flex-col min-h-screen">
+
+  <!-- Page Header -->
+  <header class="fixed top-0 z-50 w-full p-4 bg-[#16A34A] text-white text-center font-bold text-lg shadow">
+    Alerts
+  </header>
+
+  <!-- Alerts List -->
+  <main class="flex-1 overflow-y-auto p-4 space-y-4 mt-[50px]">
+
+    <!-- Weather Alert -->
+    <div class="bg-white rounded-2xl shadow p-4 flex items-start gap-4 hover:shadow-md transition">
+      <div class="bg-blue-100 p-3 rounded-full">
+        <ion-icon name="cloudy-outline" class="text-blue-600 text-2xl"></ion-icon>
+      </div>
+      <div>
+        <h2 class="font-semibold text-gray-800">Weather Alert</h2>
+        <p class="text-gray-500 text-sm">Heavy rainfall expected tomorrow in your region. Ensure proper drainage for your fields.</p>
+      </div>
+    </div>
+
+    <!-- Crop Advisory -->
+    <div class="bg-white rounded-2xl shadow p-4 flex items-start gap-4 hover:shadow-md transition">
+      <div class="bg-green-100 p-3 rounded-full">
+        <ion-icon name="leaf-outline" class="text-green-600 text-2xl"></ion-icon>
+      </div>
+      <div>
+        <h2 class="font-semibold text-gray-800">Crop Advisory</h2>
+        <p class="text-gray-500 text-sm">It’s the right time to sow Rabi crops. Apply balanced fertilizers for better yield.</p>
+      </div>
+    </div>
+
+    <!-- Pest Alert -->
+    <div class="bg-white rounded-2xl shadow p-4 flex items-start gap-4 hover:shadow-md transition">
+      <div class="bg-red-100 p-3 rounded-full">
+        <ion-icon name="bug-outline" class="text-red-600 text-2xl"></ion-icon>
+      </div>
+      <div>
+        <h2 class="font-semibold text-gray-800">Pest Alert</h2>
+        <p class="text-gray-500 text-sm">Locust infestation detected nearby. Use recommended pesticides to protect your crops.</p>
+      </div>
+    </div>
+
+    <!-- Market Update -->
+    <div class="bg-white rounded-2xl shadow p-4 flex items-start gap-4 hover:shadow-md transition">
+      <div class="bg-yellow-100 p-3 rounded-full">
+        <ion-icon name="stats-chart-outline" class="text-yellow-600 text-2xl"></ion-icon>
+      </div>
+      <div>
+        <h2 class="font-semibold text-gray-800">Market Update</h2>
+        <p class="text-gray-500 text-sm">Wheat prices have increased by 10% this week. Check local mandi rates before selling.</p>
+      </div>
+    </div>
+
+    <!-- Irrigation Reminder -->
+    <div class="bg-white rounded-2xl shadow p-4 flex items-start gap-4 hover:shadow-md transition">
+      <div class="bg-cyan-100 p-3 rounded-full">
+        <ion-icon name="water-outline" class="text-cyan-600 text-2xl"></ion-icon>
+      </div>
+      <div>
+        <h2 class="font-semibold text-gray-800">Irrigation Reminder</h2>
+        <p class="text-gray-500 text-sm">Your paddy field requires irrigation today. Use drip irrigation to save water.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-bar fixed bottom-0 left-0 right-0 z-50 flex justify-evenly items-center">
+    <a href="test_dashboard.html" class="nav-item">
+      <ion-icon name="home-outline" class="icon"></ion-icon>
+      <span>Home</span>
+    </a>
+    <a href="chatbot.html" class="nav-item">
+      <ion-icon name="chatbubbles-outline" class="icon"></ion-icon>
+      <span>Chat</span>
+    </a>
+    <a href="market.html" class="nav-item">
+      <ion-icon name="stats-chart-outline" class="icon"></ion-icon>
+      <span>Market</span>
+    </a>
+    <a href="notifications.html" class="nav-item">
+      <ion-icon name="notifications-outline" class="icon"></ion-icon>
+      <span>Alerts</span>
+    </a>
+    <a href="calendar.html" class="nav-item">
+      <ion-icon name="calendar-outline" class="icon"></ion-icon>
+      <span>Calendar</span>
+    </a>
+  </div>
+
+</body>
+</html>
+
+<script>
+  // Mark active item based on current URL
+  const links = document.querySelectorAll(".nav-item");
+    links.forEach(link => {
+      if (window.location.href.includes(link.getAttribute("href"))) {
+        link.classList.add("active");
+      }
+    });
+</script>

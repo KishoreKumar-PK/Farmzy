@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Market Insights — Mobile Responsive</title>
+
+    <!-- Tailwind -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
+    ></script>
+
+    <style>
+      :root {
+        --nav-bg: rgba(255, 255, 255, 0.95);
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #f5f7fa, #e0e7f0);
+        overflow-x: hidden;
+      }
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.28);
+        backdrop-filter: blur(10px);
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      }
+
+      .map path {
+        fill: #d1fae5;
+        stroke: #10b981;
+        stroke-width: 1;
+        cursor: pointer;
+        transition: fill 0.18s ease, transform 0.12s ease;
+      }
+      .map path:hover {
+        fill: #34d399;
+        transform: translateY(-2px);
+      }
+
+      /* Tooltip */
+      #tooltip {
+        position: fixed;
+        z-index: 60;
+        display: none;
+        pointer-events: none;
+        padding: 8px 10px;
+        border-radius: 8px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        font-size: 13px;
+        min-width: 130px;
+        font-weight: 500;
+        color: #fff;
+      }
+
+      #map svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .navbar,
+      .footer {
+        background: var(--nav-bg);
+        backdrop-filter: blur(6px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      }
+     /* Bottom Bar */
+    .bottom-bar {
+      background: #fff;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+      border-radius: 20px 20px 0 0;
+      padding: 6px 0 4px;
+    }
+
+    .nav-item {
+      flex: 1;
+      text-align: center;
+      font-size: 12px;
+      color: #6b7280; /* gray */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.3s ease;
+      text-decoration: none;
+    }
+
+    .icon {
+      font-size: 22px;
+      padding: 8px;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+      color: #6b7280;
+    }
+
+    /* Active state */
+    .nav-item.active span {
+      color: #16a34a; /* green */
+      font-weight: 600;
+    }
+
+    .nav-item.active .icon {
+      background: #16a34a; /* green circle */
+      color: #fff;        /* white icon */
+      transform: scale(1.1) translateY(-2px);
+    }
+    .pageHeader{
+      background: #16A34A;
+    }
+
+    </style>
+  </head>
+  <body class="text-gray-800 relative min-h-screen">
+  
+    <!-- Page Header -->
+  <header class="pageHeader fixed top-0 z-50 w-full p-4 text-white text-center font-bold text-lg shadow">
+    Market Insight
+  </header>
+
+    <!-- Content -->
+    <main id="main" class="relative mt-20 z-10 px-4 space-y-5">
+      <!-- Prices -->
+      <section class="grid grid-cols-2 gap-4">
+        <div class="glass-card p-6 text-center">
+          <h2 class="text-sm sm:text-lg font-semibold text-gray-700">
+            Current Avg Price
+          </h2>
+          <p class="text-3xl font-bold text-green-700 mt-2">₹ 2,350 / Qt</p>
+        </div>
+        <div class="glass-card p-6 text-center">
+          <h2 class="text-sm sm:text-lg font-semibold text-gray-700">
+            Predicted Price
+          </h2>
+          <p class="text-3xl font-bold text-blue-600 mt-2">₹ 2,550 / Qt</p>
+        </div>
+      </section>
+
+      <!-- Map -->
+      <section>
+        <div class="glass-card p-4 sm:p-6">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base sm:text-xl font-bold text-green-700">
+              Market by State
+            </h2>
+            <div class="text-xs text-gray-600">tap a state for details</div>
+          </div>
+          <div
+            id="map"
+            class="map w-full h-64 sm:h-96 rounded-lg overflow-hidden"
+          ></div>
+
+          <!-- Indicators -->
+          <section class="grid grid-cols-2 gap-4 mt-4">
+            <div class="glass-card p-4 flex items-center justify-between">
+              <div>
+                <h4 class="text-sm font-medium text-gray-600">
+                  Price Increasing
+                </h4>
+                <p class="text-lg font-bold text-green-700">Wheat</p>
+              </div>
+              <span class="text-green-600 font-semibold text-base">▲ +5%</span>
+            </div>
+            <div class="glass-card p-4 flex items-center justify-between">
+              <div>
+                <h4 class="text-sm font-medium text-gray-600">
+                  Price Decreasing
+                </h4>
+                <p class="text-lg font-bold text-red-600">Rice</p>
+              </div>
+              <span class="text-red-600 font-semibold text-base">▼ -3%</span>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Market Summary -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="glass-card overflow-hidden rounded-xl shadow-lg">
+          <div
+            class="bg-green-600 text-white px-4 py-3 flex justify-between items-center"
+          >
+            <h3 class="font-semibold text-lg">Rising Markets</h3>
+            <span class="text-xs opacity-90">Today</span>
+          </div>
+          <div class="p-5">
+            <table class="w-full text-sm">
+              <tbody>
+                <tr class="border-b">
+                  <td class="py-2">Wheat</td>
+                  <td class="py-2 text-right text-green-600 font-semibold">
+                    +5%
+                  </td>
+                </tr>
+                <tr class="border-b">
+                  <td class="py-2">Groundnut</td>
+                  <td class="py-2 text-right text-green-600 font-semibold">
+                    +3%
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-2">Tomato</td>
+                  <td class="py-2 text-right text-green-600 font-semibold">
+                    +4%
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="glass-card overflow-hidden rounded-xl shadow-lg">
+          <div
+            class="bg-red-600 text-white px-4 py-3 flex justify-between items-center"
+          >
+            <h3 class="font-semibold text-lg">Falling Markets</h3>
+            <span class="text-xs opacity-90">Today</span>
+          </div>
+          <div class="p-5">
+            <table class="w-full text-sm">
+              <tbody>
+                <tr class="border-b">
+                  <td class="py-2">Rice</td>
+                  <td class="py-2 text-right text-red-600 font-semibold">
+                    -3%
+                  </td>
+                </tr>
+                <tr class="border-b">
+                  <td class="py-2">Potato</td>
+                  <td class="py-2 text-right text-red-600 font-semibold">
+                    -2%
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-2">Banana</td>
+                  <td class="py-2 text-right text-red-600 font-semibold">
+                    -4%
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reports -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-6">
+        <div class="mb-24 glass-card p-6 text-center shadow-md rounded-xl">
+          <!-- Icon -->
+          <div
+            class="flex items-center justify-center w-12 h-12 mx-auto rounded-full bg-green-100 text-green-600 mb-4"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 20h9"
+              />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 4h9m-9 8h9M5 6h.01M5 12h.01M5 18h.01"
+              />
+            </svg>
+          </div>
+
+          <!-- Title -->
+          <h3 class="font-semibold text-gray-800 text-lg mb-2">
+            Detailed Market Report
+          </h3>
+
+          <!-- Description -->
+          <p class="text-gray-500 text-sm mb-5">
+            Access in-depth analysis and trends with the full PDF report.
+          </p>
+
+          <!-- Button -->
+          <button
+            class="px-6 py-2.5 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg shadow transition"
+          >
+            Download PDF
+          </button>
+        </div>
+      </section>
+    </main>
+
+ <!-- Bottom Navigation -->
+  <div class="bottom-bar fixed bottom-0 left-0 right-0 z-50 flex justify-evenly items-center">
+    <a href="test_dashboard.html" class="nav-item">
+      <ion-icon name="home-outline" class="icon"></ion-icon>
+      <span>Home</span>
+    </a>
+    <a href="chatbot.html" class="nav-item">
+      <ion-icon name="chatbubbles-outline" class="icon"></ion-icon>
+      <span>Chat</span>
+    </a>
+    <a href="market.html" class="nav-item">
+      <ion-icon name="stats-chart-outline" class="icon"></ion-icon>
+      <span>Market</span>
+    </a>
+    <a href="notifications.html" class="nav-item">
+      <ion-icon name="notifications-outline" class="icon"></ion-icon>
+      <span>Alerts</span>
+    </a>
+    <a href="calendar.html" class="nav-item">
+      <ion-icon name="calendar-outline" class="icon"></ion-icon>
+      <span>Calendar</span>
+    </a>
+  </div>
+
+    <!-- Tooltip -->
+    <div id="tooltip"></div>
+
+    <script>
+      const tooltip = document.getElementById("tooltip");
+      const mapEl = document.getElementById("map");
+
+      // Demo state prices
+      const statePrices = {
+        Telangana: { price: "₹2500 (+4%)", trend: "up" },
+        Maharashtra: { price: "₹2200 (-3%)", trend: "down" },
+        Kerala: { price: "₹2700 (+2%)", trend: "up" },
+      };
+
+      function getPagePos(evt) {
+        if (evt.touches && evt.touches.length)
+          return { pageX: evt.touches[0].pageX, pageY: evt.touches[0].pageY };
+        return { pageX: evt.pageX, pageY: evt.pageY };
+      }
+
+      function drawMap(data) {
+        d3.select("#map").selectAll("*").remove();
+
+        const width = mapEl.clientWidth;
+        const height = mapEl.clientHeight;
+
+        const svg = d3
+          .select("#map")
+          .append("svg")
+          .attr("viewBox", `0 0 ${width} ${height}`)
+          .attr("preserveAspectRatio", "xMidYMid meet");
+
+        const projection = d3.geoMercator();
+        const path = d3.geoPath().projection(projection);
+        projection.fitSize([width, height], data);
+
+        svg
+          .selectAll("path")
+          .data(data.features)
+          .enter()
+          .append("path")
+          .attr("d", path)
+          .on("mouseover", function (event, d) {
+            const stateName = d.properties.NAME_1 || "State";
+            const info = statePrices[stateName] || {
+              price: "₹2400 (+1%)",
+              trend: "up",
+            };
+
+            tooltip.style.display = "block";
+            tooltip.style.background =
+              info.trend === "up" ? "#16a34a" : "#dc2626";
+            tooltip.innerHTML = `<b>${stateName}</b><br/>${info.price}`;
+
+            const pos = getPagePos(event);
+            tooltip.style.left = pos.pageX + 10 + "px";
+            tooltip.style.top = pos.pageY + 10 + "px";
+          })
+          .on("mousemove", function (event) {
+            const pos = getPagePos(event);
+            tooltip.style.left = pos.pageX + 10 + "px";
+            tooltip.style.top = pos.pageY + 10 + "px";
+          })
+          .on("mouseout", function () {
+            tooltip.style.display = "none";
+          });
+      }
+
+      // Load India GeoJSON
+      d3.json(
+        "https://raw.githubusercontent.com/geohacker/india/master/state/india_telengana.geojson"
+      ).then((data) => {
+        drawMap(data);
+      });
+
+      // Mark active item based on current URL
+  const links = document.querySelectorAll(".nav-item");
+    links.forEach(link => {
+      if (window.location.href.includes(link.getAttribute("href"))) {
+        link.classList.add("active");
+      }
+    });
+    </script>
+  </body>
+</html>

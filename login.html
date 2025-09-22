@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Page</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body id="body" class="bg-black opacity-0 transition-opacity duration-700">
+    <div
+      class="h-screen bg-[url('https://ik.imagekit.io/kk26/farmzy_images/welcome_bg.jpeg?updatedAt=1758029482447')] bg-cover bg-center"
+    >
+      <div
+        class="h-screen w-full bg-black/50 flex flex-col items-center justify-center gap-[50px] px-4 relative"
+      >
+        <!-- Back Button -->
+        <button
+          id="backBtn"
+          class="absolute top-6 left-6 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-2 rounded-xl text-white font-semibold shadow-md hover:bg-white/20 transition"
+        >
+          ← Back
+        </button>
+
+        <!-- Logo + Title -->
+        <div
+          id="logoTitle"
+          class="flex flex-col items-center gap-3 opacity-0 translate-y-6 transition-all duration-700"
+        >
+          <img
+            src="https://ik.imagekit.io/kk26/farmzy_images/logo.jpeg?updatedAt=1758029482321"
+            alt="Farmzy Logo"
+            class="rounded-full w-14 h-14"
+          />
+          <h1
+            class="text-white font-bold text-[40px] sm:text-[48px] font-poppins"
+          >
+            FARMZY
+          </h1>
+        </div>
+
+        <!-- Glass Card -->
+        <div
+          id="glassCard"
+          class="inset-0 bg-white/0.5 backdrop-blur-md border border-white/20 w-[300px] flex flex-col justify-center space-y-7 p-5 rounded-2xl opacity-0 translate-y-6 transition-all duration-700 delay-150"
+        >
+          <div>
+            <h3 id="welcomeTitle" class="text-white text-[20px] font-semibold">
+              Welcome to Farmzy
+            </h3>
+            <p id="welcomeDesc" class="text-gray-300 text-[12px]">
+              Sign in to your Farming Journey
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <div class="flex flex-col justify-center gap-2">
+              <p id="usernameLabel" class="text-white font-semibold">
+                USERNAME
+              </p>
+              <input
+                id="usernameInput"
+                type="text"
+                placeholder="Enter your username"
+                class="px-3 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-green-300 focus:ring-opacity-50"
+              />
+            </div>
+
+            <div class="flex flex-col justify-center gap-2">
+              <p id="phoneLabel" class="text-white font-semibold">
+                PHONE NUMBER
+              </p>
+              <input
+                id="phoneInput"
+                type="text"
+                placeholder="Enter your phone number"
+                class="px-3 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-green-300 focus:ring-opacity-50"
+              />
+            </div>
+          </div>
+
+          <button
+            id="verifyBtn"
+            class="px-6 py-3 rounded-xl bg-green-500/30 backdrop-blur-md border border-green-300/30 text-white font-semibold shadow-lg hover:bg-green-500/40 transition opacity-0 translate-y-6 duration-700 delay-300 cursor-pointer"
+          >
+            Get OTP
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Translations
+      const translations = {
+        en: {
+          welcomeTitle: "Welcome to Farmzy",
+          welcomeDesc: "Sign in to your Farming Journey",
+          usernameLabel: "USERNAME",
+          phoneLabel: "PHONE NUMBER",
+          usernamePlaceholder: "Enter your username",
+          phonePlaceholder: "Enter your phone number",
+          otpBtn: "Get OTP",
+        },
+        ta: {
+          welcomeTitle: "ஃபார்ம்ஸிக்கு வரவேற்கிறோம்",
+          welcomeDesc: "உங்கள் விவசாய பயணத்தை தொடங்க உள்நுழைக",
+          usernameLabel: "பயனர்பெயர்",
+          phoneLabel: "தொலைபேசி எண்",
+          usernamePlaceholder: "உங்கள் பெயரை உள்ளிடவும்",
+          phonePlaceholder: "உங்கள் தொலைபேசி எண்",
+          otpBtn: "OTP பெற",
+        },
+        hi: {
+          welcomeTitle: "फार्मज़ी में आपका स्वागत है",
+          welcomeDesc: "अपनी खेती की यात्रा शुरू करने के लिए साइन इन करें",
+          usernameLabel: "उपयोगकर्ता नाम",
+          phoneLabel: "फ़ोन नंबर",
+          usernamePlaceholder: "अपना नाम दर्ज करें",
+          phonePlaceholder: "अपना फ़ोन नंबर दर्ज करें",
+          otpBtn: "ओटीपी प्राप्त करें",
+        },
+        ml: {
+          welcomeTitle: "ഫാർംസിയിലേക്ക് സ്വാഗതം",
+          welcomeDesc: "നിങ്ങളുടെ കൃഷി യാത്ര ആരംഭിക്കാൻ സൈൻ ഇൻ ചെയ്യുക",
+          usernameLabel: "ഉപയോക്തൃനാമം",
+          phoneLabel: "ഫോൺ നമ്പർ",
+          usernamePlaceholder: "നിങ്ങളുടെ പേര് നൽകുക",
+          phonePlaceholder: "നിങ്ങളുടെ ഫോൺ നമ്പർ നൽകുക",
+          otpBtn: "OTP നേടുക",
+        },
+        te: {
+          welcomeTitle: "ఫార్మ్జీకి స్వాగతం",
+          welcomeDesc:
+            "మీ వ్యవసాయ ప్రయాణాన్ని ప్రారంభించడానికి సైన్ ఇన్ చేయండి",
+          usernameLabel: "వినియోగదారు పేరు",
+          phoneLabel: "ఫోన్ నంబర్",
+          usernamePlaceholder: "మీ పేరు నమోదు చేయండి",
+          phonePlaceholder: "మీ ఫోన్ నంబర్ నమోదు చేయండి",
+          otpBtn: "OTP పొందండి",
+        },
+      };
+
+      // Apply selected language
+      function applyLanguage(lang) {
+        const t = translations[lang] || translations.en;
+        document.getElementById("welcomeTitle").textContent = t.welcomeTitle;
+        document.getElementById("welcomeDesc").textContent = t.welcomeDesc;
+        document.getElementById("usernameLabel").textContent = t.usernameLabel;
+        document.getElementById("phoneLabel").textContent = t.phoneLabel;
+        document.getElementById("usernameInput").placeholder =
+          t.usernamePlaceholder;
+        document.getElementById("phoneInput").placeholder = t.phonePlaceholder;
+        document.getElementById("verifyBtn").textContent = t.otpBtn;
+      }
+
+      window.addEventListener("load", () => {
+        document.getElementById("body").classList.remove("opacity-0");
+
+        document
+          .getElementById("logoTitle")
+          .classList.remove("opacity-0", "translate-y-6");
+        document
+          .getElementById("glassCard")
+          .classList.remove("opacity-0", "translate-y-6");
+        document
+          .getElementById("verifyBtn")
+          .classList.remove("opacity-0", "translate-y-6");
+
+        // Get selected language from localStorage
+        const lang = localStorage.getItem("selectedLanguage") || "en";
+        applyLanguage(lang);
+      });
+
+      // Redirect to verify page
+      document.getElementById("verifyBtn").addEventListener("click", () => {
+        window.location.href = "verifyotp.html";
+      });
+
+      // Back button
+      document.getElementById("backBtn").addEventListener("click", () => {
+        window.location.href = "language.html"; // change to "welcome.html" if needed
+      });
+    </script>
+  </body>
+</html>

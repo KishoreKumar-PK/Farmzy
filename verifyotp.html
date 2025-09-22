@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verify OTP</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body id="body" class="bg-black opacity-0 transition-opacity duration-700">
+    <div
+      class="h-screen bg-[url('https://ik.imagekit.io/kk26/farmzy_images/welcome_bg.jpeg?updatedAt=1758029482447')] bg-cover bg-center"
+    >
+      <div
+        class="h-screen w-full bg-black/40 flex flex-col items-center justify-center gap-[50px] px-4"
+      >
+        <!-- Back Button -->
+        <button
+          id="backBtn"
+          class="absolute top-6 left-6 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-2 rounded-xl text-white font-semibold shadow-md hover:bg-white/20 transition"
+        >
+          ← Back
+        </button>
+        <!-- Logo + Title -->
+        <div
+          id="logoTitle"
+          class="flex flex-col items-center gap-3 opacity-0 translate-y-6 transition-all duration-700"
+        >
+          <img
+            src="https://ik.imagekit.io/kk26/farmzy_images/logo.jpeg?updatedAt=1758029482321"
+            alt="Farmzy Logo"
+            class="rounded-full w-14 h-14"
+          />
+          <h1
+            class="text-white font-bold text-[40px] sm:text-[48px] font-poppins"
+          >
+            FARMZY
+          </h1>
+        </div>
+
+        <!-- Glass Card -->
+        <div
+          id="glassCard"
+          class="inset-0 bg-white/0.5 backdrop-blur-md border border-white/20 w-[300px] flex flex-col justify-center space-y-7 p-5 rounded-2xl opacity-0 translate-y-6 transition-all duration-700 delay-150"
+        >
+          <div class="text-center">
+            <!-- Add IDs for translation -->
+            <h3 id="title" class="text-white text-[20px] font-semibold">
+              Verify OTP
+            </h3>
+            <p id="desc" class="text-gray-300 text-[12px]">
+              Enter the OTP sent to your phone
+            </p>
+          </div>
+
+          <!-- OTP Inputs -->
+          <div class="flex justify-center gap-3">
+            <input
+              type="text"
+              maxlength="1"
+              class="otp-input w-10 h-12 text-center text-white bg-white/10 backdrop-blur-md rounded-md focus:outline-none focus:ring-2 focus:ring-green-300 focus:ring-opacity-50"
+            />
+            <input
+              type="text"
+              maxlength="1"
+              class="otp-input w-10 h-12 text-center text-white bg-white/10 backdrop-blur-md rounded-md focus:outline-none focus:ring-2 focus:ring-green-300 focus:ring-opacity-50"
+            />
+            <input
+              type="text"
+              maxlength="1"
+              class="otp-input w-10 h-12 text-center text-white bg-white/10 backdrop-blur-md rounded-md focus:outline-none focus:ring-2 focus:ring-green-300 focus:ring-opacity-50"
+            />
+            <input
+              type="text"
+              maxlength="1"
+              class="otp-input w-10 h-12 text-center text-white bg-white/10 backdrop-blur-md rounded-md focus:outline-none focus:ring-2 focus:ring-green-300 focus:ring-opacity-50"
+            />
+          </div>
+
+          <!-- Timer & Resend -->
+          <div class="flex flex-col items-center gap-2">
+            <!-- Add ID for translation -->
+            <p id="timer" class="text-gray-300 text-[12px]">
+              Resend OTP in 15s
+            </p>
+            <button
+              id="resendBtn"
+              class="px-3 py-2 rounded-md bg-green-500/30 backdrop-blur-md border border-green-300/30 text-white font-semibold shadow-lg hover:bg-green-500/40 transition cursor-pointer disabled:opacity-50"
+              disabled
+            >
+              Resend OTP
+            </button>
+          </div>
+
+          <!-- Verify Button -->
+          <button
+            id="verifyBtn"
+            class="px-6 py-3 rounded-xl bg-green-500/30 backdrop-blur-md border border-green-300/30 text-white font-semibold shadow-lg hover:bg-green-500/40 transition cursor-pointer"
+          >
+            Verify
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Fade in page on load
+      window.addEventListener("load", () => {
+        document.getElementById("body").classList.remove("opacity-0");
+        document
+          .getElementById("logoTitle")
+          .classList.remove("opacity-0", "translate-y-6");
+        document
+          .getElementById("glassCard")
+          .classList.remove("opacity-0", "translate-y-6");
+      });
+
+      // OTP input auto-focus
+      const otpInputs = document.querySelectorAll(".otp-input");
+      otpInputs.forEach((input, i) => {
+        input.addEventListener("input", () => {
+          if (input.value.length === 1 && i < otpInputs.length - 1) {
+            otpInputs[i + 1].focus();
+          }
+        });
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Backspace" && i > 0 && input.value.length === 0) {
+            otpInputs[i - 1].focus();
+          }
+        });
+      });
+
+      // Timer for resend OTP
+      let timerEl = document.getElementById("timer");
+      let resendBtn = document.getElementById("resendBtn");
+      let countdown = 5;
+
+      const startTimer = () => {
+        resendBtn.disabled = true;
+        timerEl.textContent = `Resend OTP in ${countdown}s`;
+        const interval = setInterval(() => {
+          countdown--;
+          timerEl.textContent = `Resend OTP in ${countdown}s`;
+          if (countdown <= 0) {
+            clearInterval(interval);
+            resendBtn.disabled = false;
+            timerEl.textContent = "You can resend OTP now";
+          }
+        }, 1000);
+      };
+
+      startTimer();
+
+      // Resend OTP button click
+      resendBtn.addEventListener("click", () => {
+        countdown = 5;
+        startTimer();
+        // Add OTP resend logic here
+        alert("OTP resent!");
+      });
+    </script>
+
+    <!-- Load translations -->
+    <script src="translations.js"></script>
+    <script>
+      window.onload = () => {
+        applyLanguage("verify"); // must match key in translations.js
+      };
+
+      document.getElementById("verifyBtn").addEventListener("click", () => {
+      // You can add OTP validation here before redirecting
+        window.location.href = "userprofile.html";
+    });
+
+    // Auto-fill OTP with random digits after 3 seconds and auto-verify
+    setTimeout(() => {
+      const otpInputs = document.querySelectorAll(".otp-input");
+      otpInputs.forEach((input) => {
+        input.value = Math.floor(Math.random() * 10); // random digit 0-9
+      });
+
+      // Trigger Verify button click
+      document.getElementById("verifyBtn").click();
+    }, 4000);
+
+    // Back button action
+      document.getElementById("backBtn").addEventListener("click", () => {
+        window.location.href = "login.html";
+      });
+    </script>
+  </body>
+</html>

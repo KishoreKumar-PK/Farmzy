@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Select Language</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    id="body"
+    class="bg-black opacity-0 transition-opacity duration-700 font-poppins"
+  >
+    <div
+      class="h-screen bg-[url('https://ik.imagekit.io/kk26/farmzy_images/welcome_bg.jpeg?updatedAt=1758029482447')] bg-cover bg-center"
+    >
+      <div
+        class="h-screen w-full bg-black/50 flex flex-col items-center justify-center gap-10 px-6 relative"
+      >
+        <!-- Back Button -->
+        <button
+          id="backBtn"
+          class="absolute top-6 left-6 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-2 rounded-xl text-white font-semibold shadow-md hover:bg-white/20 transition"
+        >
+          ← Back
+        </button>
+
+        <!-- Title -->
+        <div class="text-center mt-8">
+          <h1 class="text-white font-bold text-3xl sm:text-4xl">
+            Choose Your Language
+          </h1>
+          <p class="text-gray-300 text-sm mt-2">
+            Select your preferred language to continue
+          </p>
+        </div>
+
+        <!-- Language Box -->
+        <div
+          class="bg-white/10 backdrop-blur-md border border-white/20 p-6 rounded-2xl w-[320px] flex flex-col gap-5 shadow-lg"
+        >
+          <!-- First Row -->
+          <div class="grid grid-cols-2 gap-4">
+            <button class="lang-btn" data-lang="ta">தமிழ்</button>
+            <button class="lang-btn" data-lang="hi">हिंदी</button>
+          </div>
+
+          <!-- Second Row -->
+          <div class="grid grid-cols-2 gap-4">
+            <button class="lang-btn" data-lang="ml">മലയാളം</button>
+            <button class="lang-btn" data-lang="te">తెలుగు</button>
+          </div>
+
+          <!-- Divider -->
+          <div class="flex items-center gap-3">
+            <div class="h-[1px] flex-1 bg-gray-400/30"></div>
+            <span class="text-gray-300 text-sm">or</span>
+            <div class="h-[1px] flex-1 bg-gray-400/30"></div>
+          </div>
+
+          <!-- English Option -->
+          <button class="lang-btn" data-lang="en">English</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Fade-in effect when page loads
+      window.addEventListener("load", () => {
+        document.getElementById("body").classList.remove("opacity-0");
+      });
+
+      // Save selected language & redirect
+      document.querySelectorAll(".lang-btn").forEach((button) => {
+        button.classList.add(
+          "py-3",
+          "rounded-lg",
+          "bg-green-500/20",
+          "text-white",
+          "font-semibold",
+          "hover:bg-green-500/30",
+          "transition"
+        );
+
+        button.addEventListener("click", () => {
+          const selectedLang = button.getAttribute("data-lang");
+          localStorage.setItem("selectedLanguage", selectedLang);
+          window.location.href = "login.html";
+        });
+      });
+
+      // Back button action
+      document.getElementById("backBtn").addEventListener("click", () => {
+        window.location.href = "welcome.html";
+      });
+    </script>
+  </body>
+</html>

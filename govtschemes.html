@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Government Schemes</title>
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<style>
+     /* Bottom Bar */
+    .bottom-bar {
+      background: #fff;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+      border-radius: 20px 20px 0 0;
+      padding: 6px 0 4px;
+    }
+
+    .nav-item {
+      flex: 1;
+      text-align: center;
+      font-size: 12px;
+      color: #6b7280; /* gray */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.3s ease;
+      text-decoration: none;
+    }
+
+    .icon {
+      font-size: 22px;
+      padding: 8px;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+      color: #6b7280;
+    }
+
+    /* Active state */
+    .nav-item.active span {
+      color: #16a34a; /* green */
+      font-weight: 600;
+    }
+
+    .nav-item.active .icon {
+      background: #16a34a; /* green circle */
+      color: #fff;        /* white icon */
+      transform: scale(1.1) translateY(-2px);
+    }
+</style>
+
+<body class="bg-gray-100">
+
+  <div class="max-w-6xl mx-auto px-4 py-6">
+    <h1 class="text-3xl font-bold text-green-600 mb-6">🇮🇳 Government Schemes for Farmers</h1>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- PM-KISAN -->
+      <div class="bg-white rounded-xl shadow-md p-5 flex flex-col justify-between hover:shadow-xl transition">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="bg-green-100 p-3 rounded-full">
+            <ion-icon name="cash-outline" class="text-green-600 text-3xl"></ion-icon>
+          </div>
+          <h2 class="text-xl font-semibold text-gray-800">Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)</h2>
+        </div>
+        <p class="text-gray-600 mb-3">Provides income support of ₹6,000 per year in three equal installments to landholding farmer families.</p>
+
+        <div class="text-sm text-gray-700 mb-3 space-y-1">
+          <p><span class="font-semibold">Benefits:</span> ₹6,000/year</p>
+          <p><span class="font-semibold">Eligibility:</span> All landholding farmer families</p>
+          <p class="text-red-500 font-semibold"><span>Deadline:</span> Ongoing</p>
+        </div>
+
+        <div class="flex gap-2 mt-2">
+          <button class="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-3 rounded-lg transition flex-1">Apply Now</button>
+          <button class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-3 rounded-lg transition flex-1">View Details</button>
+        </div>
+      </div>
+
+      <!-- PMFBY -->
+      <div class="bg-white rounded-xl shadow-md p-5 flex flex-col justify-between hover:shadow-xl transition">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="bg-yellow-100 p-3 rounded-full">
+            <ion-icon name="shield-checkmark-outline" class="text-yellow-600 text-3xl"></ion-icon>
+          </div>
+          <h2 class="text-xl font-semibold text-gray-800">Pradhan Mantri Fasal Bima Yojana (PMFBY)</h2>
+        </div>
+        <p class="text-gray-600 mb-3">Offers crop insurance to farmers against natural calamities, pests, and diseases.</p>
+
+        <div class="text-sm text-gray-700 mb-3 space-y-1">
+          <p><span class="font-semibold">Benefits:</span> Coverage of crop losses, premium subsidies</p>
+          <p><span class="font-semibold">Eligibility:</span> All farmers</p>
+          <p class="text-red-500 font-semibold"><span>Deadline:</span> Varies by crop season</p>
+        </div>
+
+        <div class="flex gap-2 mt-2">
+          <button class="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-3 rounded-lg transition flex-1">Apply Now</button>
+          <button class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-3 rounded-lg transition flex-1">View Details</button>
+        </div>
+      </div>
+
+      <!-- PMKMY -->
+      <div class="bg-white rounded-xl shadow-md p-5 flex flex-col justify-between hover:shadow-xl transition">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="bg-purple-100 p-3 rounded-full">
+            <ion-icon name="wallet-outline" class="text-purple-600 text-3xl"></ion-icon>
+          </div>
+          <h2 class="text-xl font-semibold text-gray-800">Pradhan Mantri Kisan Maandhan Yojana (PMKMY)</h2>
+        </div>
+        <p class="text-gray-600 mb-3">Provides a pension of ₹3,000/month to small and marginal farmers after 60 years of age.</p>
+
+        <div class="text-sm text-gray-700 mb-3 space-y-1">
+          <p><span class="font-semibold">Benefits:</span> ₹3,000/month pension</p>
+          <p><span class="font-semibold">Eligibility:</span> Small and marginal farmers aged 18–40</p>
+          <p class="text-red-500 font-semibold"><span>Deadline:</span> Ongoing</p>
+        </div>
+
+        <div class="flex gap-2 mt-2">
+          <button class="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-3 rounded-lg transition flex-1">Apply Now</button>
+          <button class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-3 rounded-lg transition flex-1">View Details</button>
+        </div>
+      </div>
+
+      <!-- Soil Health Card -->
+      <div class="bg-white rounded-xl shadow-md p-5 flex flex-col justify-between hover:shadow-xl transition">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="bg-green-100 p-3 rounded-full">
+            <ion-icon name="leaf-outline" class="text-green-600 text-3xl"></ion-icon>
+          </div>
+          <h2 class="text-xl font-semibold text-gray-800">Soil Health Card Scheme</h2>
+        </div>
+        <p class="text-gray-600 mb-3">Provides farmers with soil health cards every two years to help improve productivity through integrated nutrient management.</p>
+
+        <div class="text-sm text-gray-700 mb-3 space-y-1">
+          <p><span class="font-semibold">Benefits:</span> Free soil testing and recommendations</p>
+          <p><span class="font-semibold">Eligibility:</span> All farmers</p>
+          <p class="text-red-500 font-semibold"><span>Deadline:</span> Ongoing</p>
+        </div>
+
+        <div class="flex gap-2 mt-2">
+          <button class="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-3 rounded-lg transition flex-1">Apply Now</button>
+          <button class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-3 rounded-lg transition flex-1">View Details</button>
+        </div>
+      </div>
+
+      <!-- PMKSY -->
+      <div class="bg-white rounded-xl shadow-md p-5 flex flex-col justify-between hover:shadow-xl transition">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="bg-teal-100 p-3 rounded-full">
+            <ion-icon name="water-outline" class="text-teal-600 text-3xl"></ion-icon>
+          </div>
+          <h2 class="text-xl font-semibold text-gray-800">Pradhan Mantri Krishi Sinchayee Yojana (PMKSY)</h2>
+        </div>
+        <p class="text-gray-600 mb-3">Aims to enhance irrigation coverage and improve water use efficiency.</p>
+
+        <div class="text-sm text-gray-700 mb-3 space-y-1">
+          <p><span class="font-semibold">Benefits:</span> Financial assistance for irrigation projects</p>
+          <p><span class="font-semibold">Eligibility:</span> Farmers and state governments</p>
+          <p class="text-red-500 font-semibold"><span>Deadline:</span> Ongoing</p>
+        </div>
+
+        <div class="flex gap-2 mt-2">
+          <button class="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-3 rounded-lg transition flex-1">Apply Now</button>
+          <button class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-3 rounded-lg transition flex-1">View Details</button>
+        </div>
+      </div>
+
+      <!-- KCC -->
+      <div class="bg-white rounded-xl shadow-md p-5 flex flex-col justify-between hover:shadow-xl transition">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="bg-orange-100 p-3 rounded-full">
+            <ion-icon name="card-outline" class="text-orange-600 text-3xl"></ion-icon>
+          </div>
+          <h2 class="text-xl font-semibold text-gray-800">Kisan Credit Card (KCC) Scheme</h2>
+        </div>
+        <p class="text-gray-600 mb-3">Provides short-term credit to farmers for cultivation and other needs.</p>
+
+        <div class="text-sm text-gray-700 mb-3 space-y-1">
+          <p><span class="font-semibold">Benefits:</span> Easy access to credit</p>
+          <p><span class="font-semibold">Eligibility:</span> All farmers</p>
+          <p class="text-red-500 font-semibold"><span>Deadline:</span> Ongoing</p>
+        </div>
+
+        <div class="flex gap-2 mt-2">
+          <button class="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-3 rounded-lg transition flex-1">Apply Now</button>
+          <button class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-3 rounded-lg transition flex-1">View Details</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+   <!-- Bottom Navigation -->
+  <div class="bottom-bar fixed bottom-0 left-0 right-0 z-50 flex justify-evenly items-center">
+    <a href="test_dashboard.html" class="nav-item">
+      <ion-icon name="home-outline" class="icon"></ion-icon>
+      <span>Home</span>
+    </a>
+    <a href="chatbot.html" class="nav-item">
+      <ion-icon name="chatbubbles-outline" class="icon"></ion-icon>
+      <span>Chat</span>
+    </a>
+    <a href="market.html" class="nav-item">
+      <ion-icon name="stats-chart-outline" class="icon"></ion-icon>
+      <span>Market</span>
+    </a>
+    <a href="notifications.html" class="nav-item">
+      <ion-icon name="notifications-outline" class="icon"></ion-icon>
+      <span>Alerts</span>
+    </a>
+    <a href="calendar.html" class="nav-item">
+      <ion-icon name="calendar-outline" class="icon"></ion-icon>
+      <span>Calendar</span>
+    </a>
+  </div>
+
+  <script>
+    const links = document.querySelectorAll(".nav-item");
+    links.forEach(link => {
+      if (window.location.href.includes(link.getAttribute("href"))) {
+        link.classList.add("active");
+      }
+    });
+</script>
+</body>
+</html>
